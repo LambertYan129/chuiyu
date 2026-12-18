@@ -1,0 +1,233 @@
+/* Keep long scrolling surfaces free of live blur. */
+#art {
+  background: #d4e9ea url(wide.webp) center/100% 100% no-repeat;
+  pointer-events: none;
+}
+@media (orientation: portrait) {
+  #art {
+    background-image: url(tall.webp);
+    height: 100lvh;
+  }
+}
+:root {
+  --rim:
+    inset 0 1px 1px white, inset 1px 0 1px #fffc, inset -1px -1px 2px #ffffff70,
+    0 4px 8px #1839410b, 0 14px 40px #123e4820;
+  --ice: linear-gradient(120deg, #ffffffba, #ecffff61 42%, #e8fafc8c);
+  --ink: linear-gradient(170deg, #417879, #184549);
+}
+.glass,
+#panel,
+footer,
+.desk .sheet,
+.desk .stats button,
+.desk .login {
+  border: 1px solid #ffffffc9;
+  box-shadow: var(--rim);
+}
+section.glass {
+  background: linear-gradient(148deg, #ffffff98, #edfaf9b8 46%, #ecf8f6cf);
+  backdrop-filter: none;
+}
+nav.glass,
+footer,
+#panel,
+.desk .login {
+  background: var(--ice), #def0ee70;
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+}
+nav.glass {
+  padding: 8px;
+  gap: 5px;
+  border-radius: 29px;
+}
+nav label,
+nav #sort,
+#close,
+#supplement,
+#verse,
+article[data-open] p:after {
+  background: linear-gradient(150deg, #ffffffab, #ffffff45);
+  border: 1px solid #ffffffb8;
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    0 2px 6px #1b414511;
+}
+nav label {
+  border-radius: 22px;
+  min-height: 41px;
+  margin-right: 5px;
+}
+nav b {
+  display: flex;
+}
+nav label:focus-within {
+  outline: 2px solid #467170;
+}
+nav #sort {
+  border-radius: 22px;
+  padding: 10px;
+}
+#verse {
+  padding: 5px 18px;
+  gap: 6px;
+  min-height: 42px;
+  background: linear-gradient(130deg, #ffffff75, #ffffff28);
+}
+#verse:enabled:hover,
+#close:hover,
+#supplement:hover {
+  background: #ffffffb8;
+}
+button.solid,
+nav button[aria-pressed="true"] {
+  background: var(--ink);
+  box-shadow:
+    inset 0 1px 2px #fff8,
+    0 3px 7px #16363430;
+}
+article {
+  border-color: #284f5126;
+  box-shadow: 0 1px #ffffff87;
+}
+article span,
+article button {
+  color: #385e60;
+}
+article[data-open] p:after {
+  border-radius: 15px;
+  padding: 2px 9px;
+  vertical-align: middle;
+  color: #204a4b;
+}
+article[data-open] p:focus:not(:focus-visible) {
+  outline: none;
+}
+#panel {
+  background: linear-gradient(155deg, #ffffffed, #ddf1f0d9);
+}
+#zoom {
+  background: #fff9;
+  backdrop-filter: none;
+}
+#pic {
+  margin-top: 6px;
+}
+.photoStatus {
+  padding: 14px;
+  text-align: center;
+  background: #ffffff70;
+  border-radius: 14px;
+}
+.desk {
+  background: #eff7f6be;
+}
+.desk .sheet,
+.desk .stats button {
+  background: linear-gradient(145deg, #ffffffed, #f6fffed6);
+}
+.desk .stats button:last-child {
+  background: var(--ink);
+  color: white;
+}
+.desk[aria-busy="true"] {
+  cursor: progress;
+}
+.desk[aria-busy="true"]:before {
+  content: "正在同步…";
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 10px 16px;
+  background: #214d50;
+  color: white;
+  border-radius: 22px;
+  z-index: 4;
+}
+@media (max-width: 650px) {
+  nav.glass {
+    gap: 2px;
+    padding: 5px;
+  }
+  nav label {
+    margin-right: 0;
+    min-height: 38px;
+  }
+  nav #sort {
+    padding: 8px 3px;
+  }
+  #verse {
+    padding: 5px 10px;
+    gap: 2px;
+  }
+  article button {
+    min-height: 36px;
+  }
+  #panel:before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    background: #40636255;
+    border-radius: 4px;
+    margin: -6px auto 9px;
+  }
+}
+@media (max-width: 360px) {
+  nav label b {
+    display: none;
+  }
+  nav input {
+    font-size: 13px;
+  }
+  #verse {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  article p,
+  nav #sort {
+    transition:
+      transform 0.16s ease-out,
+      background-color 0.16s,
+      color 0.16s;
+  }
+  button:active {
+    transform: scale(0.96);
+  }
+  @media (hover: hover) {
+    button:enabled:hover {
+      transform: translateY(-1px);
+    }
+  }
+  #zoom[open] {
+    animation: appear 0.16s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.3;
+      transform: scale(0.97);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  nav.glass,
+  section.glass,
+  footer,
+  #panel,
+  .desk,
+  .desk .login {
+    background: #eef7f5;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

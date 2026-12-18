@@ -1,0 +1,1084 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #d1e4e4;
+  color: #183b40;
+  font:
+    15px "Microsoft YaHei",
+    sans-serif;
+}
+#art {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+main {
+  width: min(880px, 94%);
+  margin: auto;
+  padding: 54px 0 80px;
+}
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+h1 {
+  font:
+    normal 88px/1 STXingkai,
+    KaiTi,
+    "Kaiti SC",
+    ChuiKai,
+    ChuiCommon,
+    ChuiHan,
+    serif;
+  margin: 0;
+  letter-spacing: 9px;
+  color: #102f35;
+  position: relative;
+  display: inline-block;
+}
+h1 i {
+  position: absolute;
+  right: -22px;
+  top: 35%;
+  background: #ac4733;
+  color: #fff6e9;
+  font:
+    18px STKaiti,
+    KaiTi,
+    "Kaiti SC",
+    ChuiKai,
+    ChuiCommon,
+    ChuiHan,
+    serif;
+  border-radius: 4px;
+  letter-spacing: 0;
+  padding: 4px 3px;
+  transform: rotate(4deg);
+  outline: 1px solid #fff9;
+  outline-offset: -3px;
+}
+#count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 13px;
+  font:
+    16px STSong,
+    SimSun,
+    serif;
+  letter-spacing: 4px;
+}
+#count:before,
+#count:after {
+  content: "";
+  height: 1px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, #45696c99);
+}
+#count:after {
+  transform: rotate(180deg);
+}
+.glass,
+dialog {
+  background: #f8ffff85;
+  border: 1px solid #ffffffcb;
+  box-shadow:
+    inset 0 1px 2px white,
+    0 12px 38px #14373d1a,
+    0 2px 5px #2148560c;
+  backdrop-filter: blur(19px) saturate(120%);
+  border-radius: 26px;
+  position: relative;
+  isolation: isolate;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 24px;
+  padding: 10px 15px;
+  white-space: nowrap;
+}
+button:hover {
+  background: #ffffffa8;
+}
+button[aria-pressed="true"],
+.solid {
+  background: #225458;
+  color: white;
+  box-shadow:
+    inset 0 1px 2px #fff6,
+    0 3px 7px #20434522;
+}
+.solid:hover,
+button[aria-pressed="true"]:hover {
+  background: #336a6c;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+nav label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  min-width: 0;
+  flex: 1;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #557476;
+}
+nav input:focus {
+  outline: 0;
+}
+nav label:focus-within {
+  color: #963c2c;
+}
+#sort {
+  border-radius: 12px;
+  padding: 9px;
+}
+section.glass {
+  padding: 6px 34px 22px;
+  background: #f8ffffa8;
+}
+article {
+  display: grid;
+  grid-template-columns: 60px 1fr 38px;
+  align-items: start;
+  padding: 23px 0;
+  border-bottom: 1px solid #32575729;
+}
+article span {
+  font: italic 17px/36px Georgia;
+  color: #527477;
+  letter-spacing: 1px;
+}
+article p,
+blockquote {
+  font:
+    21px/1.72 STKaiti,
+    KaiTi,
+    "Kaiti SC",
+    ChuiKai,
+    ChuiCommon,
+    ChuiHan,
+    "Songti SC",
+    serif;
+  white-space: pre-wrap;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+article button {
+  padding: 8px;
+  color: #527477;
+}
+article .marked {
+  color: #af4c34;
+}
+.marked svg {
+  fill: currentColor;
+}
+article[data-open] p {
+  cursor: pointer;
+}
+article[data-open] p:hover {
+  color: #a34832;
+}
+.center {
+  text-align: center;
+  padding-top: 22px;
+}
+#add {
+  font-size: 16px;
+  padding: 11px 26px;
+}
+dialog {
+  color: inherit;
+  position: fixed;
+  inset: 14px 14px 14px auto;
+  margin: 0;
+  width: min(440px, calc(100% - 28px));
+  max-width: none;
+  max-height: none;
+  height: calc(100% - 28px);
+  padding: 26px;
+  background: #f5ffffda;
+  overflow: hidden;
+}
+dialog::backdrop {
+  background: #08252936;
+}
+dialog > div {
+  overflow: auto;
+  height: 100%;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+h2 {
+  font:
+    30px STKaiti,
+    KaiTi,
+    "Kaiti SC",
+    ChuiKai,
+    ChuiCommon,
+    ChuiHan,
+    serif;
+  margin: 4px 0 28px;
+}
+#close {
+  float: right;
+  padding: 9px;
+}
+form label,
+small {
+  display: block;
+  margin: 22px 0 8px;
+  color: #436567;
+  font-size: 14px;
+}
+textarea,
+form input {
+  display: block;
+  margin: 9px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff91;
+  border: 1px solid #345e6133;
+  width: 100%;
+  resize: vertical;
+}
+img {
+  max-width: 100%;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+#zoom {
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 6px;
+}
+#zoom img {
+  display: block;
+  max-height: 92dvh;
+  max-width: 92vw;
+  cursor: zoom-out;
+}
+#original {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+small {
+  line-height: 1.7;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 650px) {
+  main {
+    padding-top: 38px;
+  }
+  h1 {
+    font-size: 68px;
+  }
+  nav {
+    gap: 0;
+    padding: 6px;
+  }
+  button {
+    padding: 9px;
+    font-size: 14px;
+  }
+  nav label {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  nav button svg:not(#sort svg) {
+    display: none;
+  }
+  section.glass {
+    padding: 3px 15px 20px;
+  }
+  article {
+    grid-template-columns: 37px 1fr 29px;
+    padding: 17px 0;
+  }
+  article p {
+    font-size: 18px;
+  }
+  article span {
+    font-size: 13px;
+    line-height: 31px;
+  }
+  article button {
+    padding: 6px;
+  }
+  dialog {
+    padding: 18px;
+  }
+}
+
+#panel {
+  background: #f4fcfbeb;
+}
+#panel > div:first-of-type {
+  overscroll-behavior: contain;
+}
+#panel h2 {
+  margin-bottom: 18px;
+}
+#pic {
+  display: block;
+  width: 100%;
+  border: 1px solid #345e6120;
+}
+#caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 10px;
+  padding-top: 15px;
+  border-top: 1px solid #345e6129;
+  font-size: 14px;
+  color: #345b5d;
+}
+#caption span {
+  font-size: 12px;
+}
+#pic:focus-visible {
+  outline: 2px solid teal;
+}
+article[data-open] p:after {
+  content: "查看详情 ›";
+  display: inline-block;
+  white-space: nowrap;
+  font:
+    14px "Microsoft YaHei",
+    sans-serif;
+  color: #27645f;
+  margin-left: 8px;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 90dvh;
+    border-radius: 26px 26px 0 0;
+    padding: 16px 20px max(18px, env(safe-area-inset-bottom));
+    margin: 0;
+  }
+  #panel > div:first-of-type {
+    height: auto;
+    max-height: calc(90dvh - 38px - env(safe-area-inset-bottom));
+  }
+  #panel h2 {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+  blockquote {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  #close {
+    padding: 8px;
+  }
+  #panel[open] {
+    animation: rise 0.2s ease-out;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(40px);
+      opacity: 0.5;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #panel[open] {
+    animation: none;
+  }
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.signature input {
+  margin: 0;
+  font-size: 16px;
+}
+.signature button {
+  font-size: 14px;
+  padding: 9px;
+  background: #e1eeec;
+}
+#by {
+  overflow-wrap: anywhere;
+}
+form label:first-child {
+  margin-top: 0;
+}
+form label {
+  margin-top: 14px;
+}
+article[data-open] p:after {
+  content: attr(data-sub);
+  font:
+    13px "Microsoft YaHei",
+    sans-serif;
+  color: #41696c;
+}
+article[data-open] p:after {
+  content: attr(data-sub) " ›";
+  opacity: 0.92;
+}
+article[data-open] p:focus {
+  outline: 1px dotted #527477;
+}
+footer {
+  margin: 20px auto;
+  text-align: center;
+  padding: 6px;
+  background: #f1faf9d9;
+  border-radius: 24px;
+  width: fit-content;
+}
+#status {
+  font-size: 13px;
+  padding: 0 12px;
+}
+#tabs,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px auto;
+}
+.actions button,
+#tabs button,
+#office button {
+  font-size: 14px;
+  padding: 9px 12px;
+  background: #ffffffad;
+  border: 1px solid #32606029;
+}
+#tabs .solid,
+#office .solid,
+.actions .solid {
+  background: #225458;
+}
+#office input {
+  border: 1px solid #42606055;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 6px auto;
+  background: white;
+  font-size: 16px;
+}
+.event {
+  padding: 15px 0;
+  border-top: 1px solid #4566;
+  overflow-wrap: anywhere;
+}
+.event small {
+  margin: 4px 0;
+}
+.event p {
+  line-height: 1.6;
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+.event img {
+  max-height: 210px;
+  display: block;
+  margin: 8px auto;
+}
+#office button:hover,
+.actions button:hover {
+  box-shadow: 0 2px 6px #1233;
+}
+.danger,
+#error {
+  color: #a03728;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#by {
+  margin-top: 10px;
+}
+#detail .actions {
+  border-top: 1px solid #2644;
+  padding-top: 14px;
+}
+#office h3 {
+  font-weight: 500;
+}
+#detail .event {
+  padding-bottom: 4px;
+}
+
+section.glass {
+  backdrop-filter: none;
+  background: linear-gradient(145deg, #f6fffee8, #e1eff0e8);
+}
+#panel {
+  backdrop-filter: blur(10px);
+}
+#supplement {
+  margin-left: 8px;
+  background: #ffffffa6;
+}
+details.actions {
+  display: block;
+}
+summary {
+  cursor: pointer;
+  color: #366262;
+  padding: 9px 0;
+  font-size: 14px;
+}
+.tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#office button.choice {
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  line-height: 2.2;
+  border-radius: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #33555522;
+}
+#office button.choice:hover {
+  background: white;
+}
+#office .event details {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+#office .event details[open] {
+  display: block;
+}
+#panel[open]::backdrop {
+  animation: fade 0.14s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  #panel[open] {
+    animation: slide 0.16s ease-out;
+  }
+  @keyframes slide {
+    from {
+      transform: translateX(20px);
+      opacity: 0.4;
+    }
+  }
+}
+#detail img {
+  max-height: 65dvh;
+  object-fit: contain;
+}
+#panel > div {
+  scrollbar-gutter: stable;
+}
+@media (max-width: 400px) {
+  #add,
+  #supplement {
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+}
+
+.desk {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  background: #f3f7f6ec;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.desk aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 38px 18px;
+  background: linear-gradient(160deg, #143e40f7, #1c5356ed);
+  color: #ecffff;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.desk aside strong {
+  font:
+    46px STXingkai,
+    KaiTi,
+    "Kaiti SC",
+    ChuiKai,
+    ChuiCommon,
+    ChuiHan,
+    serif;
+  margin-left: 15px;
+  letter-spacing: 7px;
+}
+.desk aside small {
+  margin: 8px 0 28px 16px;
+  color: #bbd8d7;
+  letter-spacing: 2px;
+}
+.desk .links {
+  display: grid;
+  gap: 5px;
+}
+.desk button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.desk aside button {
+  justify-content: start;
+  padding: 12px 16px;
+  color: #e1efed;
+}
+.desk aside button:hover,
+.desk aside .active {
+  background: #ffffff25;
+  color: white;
+}
+.links b {
+  margin-left: auto;
+  background: #e9f6ef;
+  color: #193d3c;
+  border-radius: 15px;
+  padding: 0 7px;
+}
+.desk .return {
+  margin-top: auto;
+}
+.workarea {
+  width: 100%;
+  max-width: 1480px;
+  padding: 36px clamp(20px, 3vw, 54px);
+  margin: auto;
+  margin-top: 0;
+  min-width: 0;
+}
+.desk .headrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.desk h2 {
+  margin: 0;
+  font:
+    bold 28px STKaiti,
+    KaiTi,
+    "Kaiti SC",
+    ChuiKai,
+    ChuiCommon,
+    ChuiHan,
+    serif;
+}
+.desk h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.desk .tools {
+  align-items: center;
+  gap: 5px;
+}
+.desk .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 26px 0;
+}
+.desk .stats button,
+.desk .sheet,
+.desk .login,
+.workarea > form {
+  background: #ffffffde;
+  border-radius: 18px;
+  border: 1px solid #fff;
+  box-shadow: 0 5px 22px #163f4110;
+}
+.desk .stats button {
+  position: relative;
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  padding: 18px 22px;
+  color: #486465;
+}
+.desk .stats button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+.desk .stats strong {
+  font: 36px Georgia;
+  color: #19474a;
+}
+.stats i {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font-style: normal;
+}
+.desk .stats button:last-child {
+  background: #215658;
+  color: #dbefeb;
+}
+.desk .stats button:last-child strong {
+  color: white;
+}
+.sheet {
+  margin-top: 22px;
+  padding: 18px 22px;
+}
+.sheet .headrow {
+  margin-bottom: 14px;
+  justify-content: flex-start;
+}
+.sheet .headrow h3 {
+  margin-right: auto;
+}
+.desk input,
+.desk select {
+  border: 1px solid #234e5126;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #f7fbfb;
+  color: inherit;
+  font: inherit;
+}
+.sheet input {
+  width: min(320px, 100%);
+}
+.sheet .solid {
+  margin-left: auto;
+}
+.gridrow {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 9% 94px 60px 172px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px;
+  border-top: 1px solid #20484914;
+  overflow-wrap: anywhere;
+}
+.gridrow:hover {
+  background: #eff7f669;
+}
+.gridrow time,
+.gridrow .num,
+.gridrow.titles {
+  color: #597375;
+  font-size: 13px;
+}
+.gridrow.titles {
+  background: #edf4f3;
+  border: 0;
+  border-radius: 8px;
+  padding-block: 10px;
+}
+.gridrow .num {
+  font: italic 16px Georgia;
+}
+.gridrow .ok {
+  color: #298068;
+}
+.snippet b {
+  color: #4a7172;
+  font-size: 12px;
+}
+.snippet small {
+  margin: 3px 0;
+}
+.snippet > div {
+  white-space: pre-line;
+}
+.gridrow button {
+  font-size: 13px;
+  padding: 5px 6px;
+}
+.gridrow button:hover {
+  background: #dcefed;
+}
+.snippet button {
+  color: #176d70;
+  padding-left: 0;
+}
+.rowacts {
+  display: flex;
+  flex-wrap: wrap;
+}
+.sheet .tools {
+  justify-content: flex-end;
+  color: #496562;
+  padding-top: 14px;
+}
+.desk .login {
+  grid-column: 1/-1;
+  align-self: center;
+  width: min(400px, 92%);
+  margin: auto;
+  padding: 32px;
+}
+.login input {
+  margin-top: 14px;
+}
+.login .solid {
+  margin-top: 16px;
+  width: 100%;
+}
+.workarea > form {
+  max-width: 700px;
+  padding: 22px;
+  margin: 20px 0;
+}
+.empty {
+  text-align: center;
+  padding: 54px 0;
+  color: #718080;
+}
+@media (max-width: 1080px) {
+  .desk {
+    display: block;
+  }
+  .desk aside {
+    position: relative;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px;
+  }
+  .desk .links {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    overflow: auto;
+  }
+  .desk aside strong {
+    font-size: 32px;
+  }
+  .desk aside small {
+    display: none;
+  }
+  .desk aside button {
+    padding: 9px 12px;
+  }
+  .workarea {
+    padding: 18px;
+  }
+  .desk .stats {
+    gap: 9px;
+    margin: 15px 0;
+  }
+}
+@media (max-width: 810px) {
+  .desk .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .desk .stats button {
+    padding: 12px 16px;
+    gap: 2px;
+  }
+  .desk .stats strong {
+    font-size: 28px;
+  }
+  .sheet {
+    padding: 14px;
+    margin-top: 14px;
+  }
+  .gridrow.titles {
+    display: none;
+  }
+  .gridrow {
+    grid-template-columns: auto 1fr auto auto;
+    gap: 8px;
+    padding: 14px 0;
+    font-size: 13px;
+  }
+  .snippet {
+    grid-row: 2;
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+  .rowacts {
+    grid-column: 1/-1;
+  }
+  .desk h2 {
+    font-size: 24px;
+  }
+  .desk .tools button {
+    padding: 6px 8px;
+  }
+  .workarea {
+    padding: 14px;
+  }
+  .sheet .headrow {
+    gap: 4px;
+  }
+  .desk .sheet button {
+    padding: 6px;
+  }
+  .desk .headrow > .tools {
+    margin-left: auto;
+  }
+}
+
+nav #sort {
+  font:
+    14px "Microsoft YaHei",
+    sans-serif;
+  border: 1px solid #34636526;
+  background: #ffffff82;
+  color: #214e51;
+  border-radius: 18px;
+  cursor: pointer;
+  padding: 7px 6px;
+  max-width: 110px;
+}
+nav #sort option {
+  background: white;
+}
+@media (max-width: 420px) {
+  nav #sort {
+    font-size: 13px;
+    padding: 7px 2px;
+  }
+  nav button {
+    padding: 9px 6px;
+  }
+  nav input {
+    font-size: 14px;
+  }
+  .sheet select {
+    max-width: 46%;
+  }
+}
+
+#networkNotice {
+  background: #f5fcf9ef;
+  padding: 12px 16px;
+  border-radius: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#networkNotice button {
+  font-size: 14px;
+}
+
+#intro {
+  margin-top: 10px;
+}
+#verse {
+  max-width: 100%;
+  white-space: normal;
+  padding: 3px 12px;
+  color: #183b40;
+  font:
+    23px/1.6 STKaiti,
+    KaiTi,
+    "Kaiti SC",
+    ChuiKai,
+    ChuiCommon,
+    ChuiHan,
+    "Songti SC",
+    serif;
+  letter-spacing: 1px;
+  gap: 2px;
+}
+#verse svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+#verse:enabled:hover {
+  color: #9e4232;
+  background: #ffffff47;
+}
+#verse:disabled {
+  cursor: default;
+  opacity: 1;
+}
+#verse span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  #verse {
+    font-size: clamp(15px, 4.75vw, 20px);
+    letter-spacing: 0;
+    padding-inline: 0;
+  }
+  #intro {
+    margin-top: 6px;
+  }
+  #count {
+    margin-top: 8px;
+  }
+  header {
+    margin-bottom: 20px;
+  }
+}
+

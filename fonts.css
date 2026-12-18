@@ -1,0 +1,70 @@
+@font-face {
+  font-family: ChuiKai;
+  src: url("fonts/reader.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: ChuiCommon;
+  src: url("fonts/common.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-4e00.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+4E00-56FF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-5700.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+5700-5FFF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-6000.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+6000-68FF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-6900.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+6900-71FF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-7200.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+7200-7AFF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-7b00.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+7B00-83FF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-8400.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+8400-8CFF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-8d00.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+8D00-95FF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-9600.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+9600-9EFF;
+}
+@font-face {
+  font-family: ChuiHan;
+  src: url("fonts/han-9f00.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+9F00-9FFF;
+}
