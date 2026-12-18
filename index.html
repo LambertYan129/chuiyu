@@ -72,6 +72,8 @@ details.actions{display:block}summary{cursor:pointer;color:#366262;padding:9px 0
 @media(max-width:810px){.desk .stats{grid-template-columns:1fr 1fr}.desk .stats button{padding:12px 16px;gap:2px}.desk .stats strong{font-size:28px}.sheet{padding:14px;margin-top:14px}.gridrow.titles{display:none}.gridrow{grid-template-columns:auto 1fr auto auto;gap:8px;padding:14px 0;font-size:13px}.snippet{grid-row:2;grid-column:1/-1;font-size:16px}.rowacts{grid-column:1/-1}.desk h2{font-size:24px}.desk .tools button{padding:6px 8px}.workarea{padding:14px}.sheet .headrow{gap:4px}.desk .sheet button{padding:6px}.desk .headrow>.tools{margin-left:auto}}
 
 nav #sort{font:14px "Microsoft YaHei",sans-serif;border:1px solid #34636526;background:#ffffff82;color:#214e51;border-radius:18px;cursor:pointer;padding:7px 6px;max-width:110px}nav #sort option{background:white} @media(max-width:420px){nav #sort{font-size:13px;padding:7px 2px}nav button{padding:9px 6px}nav input{font-size:14px}.sheet select{max-width:46%}}
+
+#networkNotice{background:#f5fcf9ef;padding:12px 16px;border-radius:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:14px;line-height:1.6}#networkNotice button{font-size:14px}
 </style>
 <canvas id="art"></canvas><main><header><h1>吹语<i>集</i></h1><div id="count"></div></header>
 <nav class="glass"><label><b data-icon="search"></b><input type="search" placeholder="搜索语录" aria-label="搜索语录" id="query"></label><button id="all" aria-pressed="true">全部</button><button id="fav" aria-pressed="false">收藏</button><select id="sort" aria-label="语录排序"></select></nav>
@@ -3661,7 +3663,7 @@ $('#count').textContent='共收录 '+records.length+' 则';
 $('#all').setAttribute('aria-pressed',!only);$('#fav').setAttribute('aria-pressed',only);
 list.replaceChildren();rows.sort(compareRows($('#sort').value,true));
 for(let v of rows){let a=document.createElement('article');a.innerHTML='<span>'+number(v.num)+'</span><p></p><button>'+mark+'</button>';let p=a.querySelector('p'),b=a.querySelector('button');p.textContent=v.text;let info=counts.get(v.num);
-if(info||v.raw||v.mine||v.num>31){p.dataset.sub=info||'详情';a.dataset.open=v.num;p.tabIndex=0;p.role='button';p.onclick=()=>show(v).catch(fail);p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();show(v).catch(fail)}}}
+if(!readingCopy&&(info||v.raw||v.mine||v.num>31)){p.dataset.sub=info||'详情';a.dataset.open=v.num;p.tabIndex=0;p.role='button';p.onclick=()=>show(v).catch(fail);p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();show(v).catch(fail)}}}
 function flag(){let on=favorites.has(v.num);b.className=on?'marked':'';b.title=(on?'取消收藏':'收藏')+'第 '+number(v.num)+' 则'}
 flag();b.onclick=()=>{if(favorites.has(v.num))favorites.delete(v.num);else favorites.add(v.num);try{localStorage.chuiFav=JSON.stringify([...favorites])}catch{}flag();if(only)render()};list.append(a)}
 if(!rows.length)list.innerHTML='<div class="center">'+(key?'没有匹配的语录': '还没有收藏，点击语录右侧的书签即可收藏')+'</div>';
@@ -3680,6 +3682,9 @@ $('#remove').onclick=()=>{preview();$('#file').value=''};
 async function upload(f){if(!f)return;$('#save').disabled=true;try{if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>15*1024*1024)throw Error();let img=await createImageBitmap(f),scale=Math.min(1,2400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,img.width*scale);c.height=Math.max(1,img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();let uri=c.toDataURL('image/webp',.86);while(uri.length>1400000&&c.width>150){let tmp=document.createElement('canvas');tmp.width=Math.max(1,Math.floor(c.width*.75));tmp.height=Math.max(1,Math.floor(c.height*.75));tmp.getContext('2d').drawImage(c,0,0,tmp.width,tmp.height);c=tmp;uri=c.toDataURL('image/webp',.8)}preview(uri);$('#error').textContent=''}catch{$('#error').textContent='请选择 15 MB 以内的 PNG、JPEG 或 WebP 图片。'}finally{$('#save').disabled=false}}
 $('#file').onchange=e=>upload(e.target.files[0]);panel.onpaste=e=>{if(!form.hidden&&e.clipboardData.files.length){e.preventDefault();upload(e.clipboardData.files[0])}};
 let counts=new Map(),lookup=new Map(),records=[],items=[],favorites=new Set(JSON.parse(localStorage.chuiFav||'[]')),only=false,reverse=false,editing,photo,disconnect,admin=false,enabled=true,client,guest,boss,kind,parentId,back,loading=false;
+let readingCopy=false;
+const cacheKey='chui-public-v1:'+location.pathname.replace(/index\.html$/,'');
+const notice=document.createElement('div');notice.id='networkNotice';notice.hidden=true;notice.role='status';$('nav').after(notice);
 const demo=!!window.demoSeed,office=$('#office'),detail=$('#detail'),statusEl=$('#status');
 const find=id=>lookup.get(id),rootOf=x=>items.find(y=>y.kind==='quote'&&y.num===x.num);
 
@@ -3729,7 +3734,20 @@ async function api(op,a={}){
  let {data,error}=await client.rpc('chui_api',{op,args:a});if(error)throw Error(error.message);return data
 }
 async function load(){
- let d=await api('list');items=d.items;admin=d.admin;enabled=d.enabled;
+ let d;
+ if(demo)d=await api('list');
+ else {
+  let timer;
+  try{d=await Promise.race([api('list'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('读取语录超时')),9000)})])}finally{clearTimeout(timer)}
+  if(!Array.isArray(d?.items))throw Error('暂时无法读取语录');
+  if(!d.admin){
+   try{localStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),rows:d.items.filter(x=>x.kind==='quote'&&x.state==='公开').map(({num,text,id})=>({num,text,id,kind:'quote',state:'公开'}))}))}catch{}
+  }
+ }
+ readingCopy=false;notice.hidden=true;$('#manage').hidden=false;applyList(d)
+}
+function applyList(d){
+ items=d.items;admin=d.admin;enabled=d.enabled;
  lookup=new Map(items.map(x=>[x.id,x]));counts.clear();
  let totals=metrics=new Map();
  for(let x of items){if(!visible(x))continue;let info=totals.get(x.num)||[0,0,0];info[2]=Math.max(info[2],Date.parse(x.updated)||0);if(x.kind==='version')info[0]++;if(x.image)info[1]++;totals.set(x.num,info)}
@@ -3914,7 +3932,27 @@ async function dashboard(){
  draw()
 }
 window.addEventListener('hashchange',route);
-$('#manage').onclick=()=>location.hash='admin';$('#refresh').onclick=()=>load().catch(fail);
+$('#manage').onclick=()=>location.hash='admin';$('#refresh').onclick=()=>readingCopy?recover():load().catch(fail);
+function fallback(){
+ if(demo||inDesk())return;
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem(cacheKey));if(!saved||Date.now()-saved.at>86400000)saved=null}catch{}
+ readingCopy=true;
+ applyList({items:saved?.rows||[],enabled:false,admin:false});
+ $('#manage').hidden=true;
+ if(!saved){$('#count').textContent='连接暂不可用';list.replaceChildren()}
+ statusEl.textContent=saved?'只读':'未连接';
+ notice.hidden=false;notice.replaceChildren();
+ el(notice,'span',saved?'暂时无法同步，正在显示 '+new Date(saved.at).toLocaleString('zh-CN')+' 的公开正文。图片和投稿需联网。':'暂时无法读取语录，请检查网络后重试。');
+ btn(notice,'重新连接',recover,'solid');
+}
+async function recover(){
+ if(loading)return;
+ if(!client){location.reload();return}
+ loading=true;
+ try{await load()}catch{fallback()}finally{loading=false}
+}
+window.addEventListener('online',()=>{if(readingCopy&&!inDesk())recover()});
 
 async function boot(){
  if(!demo){
@@ -3930,6 +3968,16 @@ async function boot(){
  if(!demo&&client===boss&&!admin){client=guest;await load()}
  glass($('nav'));if(inDesk())return route();if(location.hash==='#031'&&records.some(x=>x.num===31))await show(records.find(x=>x.num===31))
 }
-boot().catch(fail);
+if(!demo){
+ if((location.protocol==='https:'||location.hostname==='127.0.0.1')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ $('#add').hidden=$('#supplement').hidden=true;
+ $('#count').textContent='正在读取语录';
+}
+boot().catch(err=>{
+ if(demo||inDesk()){fail(err);return}
+ fallback();
+ if(client&&navigator.onLine)setTimeout(()=>{if(readingCopy&&!inDesk())recover()},2500)
+});
+
 
 </script></html>
