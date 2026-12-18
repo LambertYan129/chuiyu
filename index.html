@@ -74,8 +74,12 @@ details.actions{display:block}summary{cursor:pointer;color:#366262;padding:9px 0
 nav #sort{font:14px "Microsoft YaHei",sans-serif;border:1px solid #34636526;background:#ffffff82;color:#214e51;border-radius:18px;cursor:pointer;padding:7px 6px;max-width:110px}nav #sort option{background:white} @media(max-width:420px){nav #sort{font-size:13px;padding:7px 2px}nav button{padding:9px 6px}nav input{font-size:14px}.sheet select{max-width:46%}}
 
 #networkNotice{background:#f5fcf9ef;padding:12px 16px;border-radius:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:14px;line-height:1.6}#networkNotice button{font-size:14px}
+
+#intro{margin-top:10px}#verse{max-width:100%;white-space:normal;padding:3px 12px;color:#183b40;font:23px/1.6 STKaiti,KaiTi,"Songti SC",serif;letter-spacing:1px;gap:2px}
+#verse svg{width:16px;height:16px;opacity:.7}#verse:enabled:hover{color:#9e4232;background:#ffffff47}#verse:disabled{cursor:default;opacity:1}#verse span{overflow-wrap:anywhere}
+@media(max-width:600px){#verse{font-size:clamp(15px,4.75vw,20px);letter-spacing:0;padding-inline:0}#intro{margin-top:6px}#count{margin-top:8px}header{margin-bottom:20px}}
 </style>
-<canvas id="art"></canvas><main><header><h1>吹语<i>集</i></h1><div id="count"></div></header>
+<canvas id="art"></canvas><main><header><h1>吹语<i>集</i></h1><div id="intro" hidden><button id="verse" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M4 18l5-5 3 3 4-5 5 6"/></svg></button></div><div id="count"></div></header>
 <nav class="glass"><label><b data-icon="search"></b><input type="search" placeholder="搜索语录" aria-label="搜索语录" id="query"></label><button id="all" aria-pressed="true">全部</button><button id="fav" aria-pressed="false">收藏</button><select id="sort" aria-label="语录排序"></select></nav>
 <section class="glass"><div id="list"></div><div class="center"><button class="solid" id="add">＋ 新建语录</button><button id="supplement">补充已有语录</button></div></section><footer><button id="manage">管理后台</button><button id="refresh">刷新</button><span id="status"></span></footer></main>
 <dialog id="panel" aria-labelledby="heading"><div><button id="close" aria-label="关闭"></button><h2 id="heading"></h2>
@@ -3648,14 +3652,14 @@ ctx.lineTo(w,h);ctx.fill();
 for(let x=0;x<w;x+=1+r()*4)if(k>=2&&r()>.32)pine(x,pts[Math.floor(x)]+4,(r()**3+.2)*k*k*2.4,c);
 ctx.save();ctx.scale(1,.4);for(let i=0;i<32;i++){let x=r()*w;fog(x,(pts[Math.floor(x)]+r()*95)/.4,75+r()*155,'#edf8ec41')}ctx.restore()
 }
-ctx.strokeStyle='#304e51';for(let i=0;i<7;i++){let x=w<650?12+i*9:w*.16+i*13,y=h*.177+Math.sin(i)*12-i*4,s=3+r()*5;ctx.beginPath();ctx.moveTo(x-s,y-s*.49);ctx.quadraticCurveTo(x-s*.2,y-s*.43,x,y);ctx.quadraticCurveTo(x+s*.32,y-s*.65,x+s,y-s*.72);ctx.stroke()}
+ctx.strokeStyle='#304e51';for(let i=0;i<7;i++){let x=w<650?12+i*9:w*.16+i*13,y=(w<650?80:h*.177)+Math.sin(i)*12-i*4,s=3+r()*5;ctx.beginPath();ctx.moveTo(x-s,y-s*.49);ctx.quadraticCurveTo(x-s*.2,y-s*.43,x,y);ctx.quadraticCurveTo(x+s*.32,y-s*.65,x+s,y-s*.72);ctx.stroke()}
 for(let i=0;i<w*h*.08;i++){ctx.fillStyle=r()>.5?'#ffffff24':'#17353612';ctx.fillRect(r()*w,r()*h,1,1)}
 }
 landscape();let resizeTimer,oldWidth=innerWidth,oldHeight=innerHeight;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(oldWidth===innerWidth&&Math.abs(innerHeight-oldHeight)<160)return;oldWidth=innerWidth;oldHeight=innerHeight;landscape()},180)});
 const icon=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>',mark=icon('M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z'),panel=$('#panel'),form=$('form'),zoom=$('#zoom'),list=$('#list');
 $('b').innerHTML=icon('M17 10A7 7 0 1 1 3 10A7 7 0 0 1 17 10M15 15L21 21');$('#close').innerHTML=icon('M5 5L19 19M19 5L5 19');
-const number=i=>displayNumbers.get(i) || '—';
+const number=i=>i===7?'引言':displayNumbers.get(i) || '—';
 const displayNumbers=new Map();
 function render(){
 let key=$('#query').value.trim().toLowerCase(),rows=records.filter(v=>(!only||favorites.has(v.num))&&[number(v.num),v.text,v.raw||''].join(' ').toLowerCase().includes(key));
@@ -3709,10 +3713,10 @@ function fail(e){let msg=e.message||String(e);if(panel.open||inDesk())alert(msg)
 function btn(box,label,run,cls){let n=el(box,'button',label,cls);n.type='button';n.onclick=async()=>{n.disabled=true;try{await run()}catch(e){fail(e)}finally{n.disabled=false}};return n}
 function mode(node,title){if(inDesk()&&node===form)return editor(title);[form,detail,office].forEach(n=>n.hidden=node!==n);$('#heading').textContent=title;office.replaceChildren();openPanel()}
 function local(op,a){
- let d=JSON.parse(localStorage.chuiTrial||'null')||{enabled:true,events:[],items:demoSeed.map((text,i)=>({id:i+1,num:i+1,kind:'quote',text,state:'公开',image:i===30,rev:1}))};
+ let d=JSON.parse(localStorage.chuiTrial||'null')||{enabled:true,events:[],items:demoSeed.map((text,i)=>({id:i+1,num:i+1,kind:'quote',text,state:'公开',image:i===30||i===6,rev:1}))};
  let r=d.items.find(x=>x.id===a.id),action;
- if(op==='list')return {...d,admin};
- if(op==='image')return r.photo||(r.id===31&&r.image?demoImage:null);
+ if(op==='list'){let intro=d.items.find(x=>x.id===7);if(intro&&intro.photo===undefined&&intro.rev===1)intro.image=true;return {...d,admin}}
+ if(op==='image')return r.photo||(r.id===7&&r.photo===undefined&&r.rev===1?window.demoIntro:null)||(r.id===31&&r.image?demoImage:null);
  if(op==='feed')return {latest:d.events[0]?.seq,events:(a.oldest?[...d.events].reverse():d.events).filter(x=>(!a.before||(a.oldest?x.seq>a.before:x.seq<a.before))&&(!a.unread||!x.seen)).slice(0,50),unread:d.events.filter(x=>!x.seen).length};
  if(op==='toggle')d.enabled=a.enabled;
  if(op==='read')d.events.forEach(x=>{if(x.seq===a.seq||x.seq<=a.through)x.seen=true});
@@ -3753,7 +3757,14 @@ function applyList(d){
  for(let x of items){if(!visible(x))continue;let info=totals.get(x.num)||[0,0,0];info[2]=Math.max(info[2],Date.parse(x.updated)||0);if(x.kind==='version')info[0]++;if(x.image)info[1]++;totals.set(x.num,info)}
  for(let [n,[v,p]] of totals)if(v||p)counts.set(n,[v&&(v+1)+' 个版本',p&&p+' 张图'].filter(Boolean).join(' · '));
  $('#supplement').hidden=$('#add').hidden=!enabled&&!admin;
- records=items.filter(x=>x.kind==='quote'&&visible(x)).sort((a,b)=>a.num-b.num);
+ const lead=find(7),verse=$('#verse');
+ $('#intro').hidden=!visible(lead);
+ verse.querySelector('span').textContent=visible(lead)?lead.text:'';
+ verse.querySelector('svg').hidden=!counts.has(7)||readingCopy;
+ verse.disabled=readingCopy;
+ verse.title=readingCopy?'':'查看引言原文';
+ verse.onclick=()=>show(lead).catch(fail);
+ records=items.filter(x=>x.kind==='quote'&&x.num!==7&&visible(x)).sort((a,b)=>a.num-b.num);
  // Published positions are independent of stable quote keys, filters and sorting.
  displayNumbers.clear();
  records.forEach((x,i)=>displayNumbers.set(x.num,String(i+1).padStart(3,'0')));
@@ -3773,7 +3784,7 @@ function controls(box,x,refresh){
 let viewToken=0;
 async function show(v,expand=false){
  let token=++viewToken,root=rootOf(v);if(!visible(v)){panel.close();return}
- mode(detail,'第 '+number(root.num)+' 则');let tabs=$('#tabs');tabs.replaceChildren();
+ mode(detail,root.num===7?'引言':'第 '+number(root.num)+' 则');let tabs=$('#tabs');tabs.replaceChildren();
  let versions=[root,...items.filter(x=>x.kind==='version'&&x.parent===root.id&&visible(x))];
  if(versions.length>1)versions.forEach((x,i)=>btn(tabs,i?'版本 '+(i+1):'原收录',()=>show(x),x===v?'solid':''));
  $('#quote').textContent=v.text;$('#source').hidden=!v.raw;$('#original').textContent=v.raw||'';
@@ -3785,12 +3796,16 @@ async function show(v,expand=false){
  let actions=el(menu,'div','','tools');
  if(enabled||admin){btn(actions,'＋ 补图',()=>write('photo',v.id,null,()=>show(v)),'solid');btn(actions,'＋ 新版本',()=>write('version',root.id,null,()=>show(v)))}
  if(!admin)controls(actions,v,()=>show(v));
- for(let x of items.filter(x=>x.kind==='photo'&&x.parent===v.id&&visible(x))){
+ if(root.num===7){
+  let fav=btn(actions,favorites.has(7)?'取消收藏':'收藏引言',()=>{if(favorites.has(7))favorites.delete(7);else favorites.add(7);localStorage.chuiFav=JSON.stringify([...favorites]);fav.textContent=favorites.has(7)?'取消收藏':'收藏引言';render()})
+ }
+ const leadPhoto=v.id===7&&!v.image?items.find(x=>x.id===37&&x.parent===7&&x.kind==='photo'&&visible(x)):null;
+ for(let x of items.filter(x=>x!==leadPhoto&&x.kind==='photo'&&x.parent===v.id&&visible(x))){
  let box=el(detail,'div','','event');el(box,'small','补图 · '+(x.nickname||'匿名'));if(x.raw)el(box,'p',x.raw);
  let im=el(box,'img');im.hidden=true;im.alt='补充截图';im.onclick=()=>zoomIn(im.src);
  picture(x).then(src=>{if(src){im.src=src;im.hidden=false}}).catch(fail);if(!admin&&x.mine){let options=el(box,'details');el(options,'summary','管理图片');controls(options,x,()=>show(v))}
  }
- if(v.image){let src=await picture(v);if(token===viewToken&&src){$('#pic').src=src;$('#pic').hidden=$('#caption').hidden=false}}
+ if(v.image||leadPhoto){let src=await picture(leadPhoto||v);if(token===viewToken&&src){$('#pic').src=src;$('#pic').hidden=$('#caption').hidden=false}}
 }
 async function write(k,id,v,goBack){
  if(!enabled&&!admin)throw Error('投稿已暂停');
@@ -3900,7 +3915,7 @@ async function dashboard(){
  function draw(){
   content.replaceChildren();
   let rows=activity?d.events.map(e=>({x:find(e.item),e})):items.filter(x=>{
-   if(overview)return x.kind==='quote'&&visible(x);
+   if(overview)return x.kind==='quote'&&x.num!==7&&visible(x);
    if(tab==='已隐藏')return x.state==='隐藏';if(tab==='回收站')return x.state==='回收站';
    return (tab==='语录管理'?x.kind==='quote':tab==='版本管理'?x.kind==='version':x.image)&&(filter==='全部'||(filter==='公开'?visible(x):x.state===filter))
   }).filter(x=>[number(x.num),x.text,x.raw,x.nickname||'匿名',rootOf(x)?.text].join(' ').includes(term)).sort(compareRows(order?.value||'recent')).map(x=>({x}));
@@ -3966,7 +3981,7 @@ async function boot(){
  client=guest;await load()
  }
  if(!demo&&client===boss&&!admin){client=guest;await load()}
- glass($('nav'));if(inDesk())return route();if(location.hash==='#031'&&records.some(x=>x.num===31))await show(records.find(x=>x.num===31))
+ glass($('nav'));if(inDesk())return route();if(location.hash==='#intro'&&visible(find(7)))await show(find(7));else if(location.hash==='#031'&&visible(find(31)))await show(find(31))
 }
 if(!demo){
  if((location.protocol==='https:'||location.hostname==='127.0.0.1')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
