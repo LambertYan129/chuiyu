@@ -110,6 +110,7 @@ function btn(box, label, run, cls) {
 function mode(node, title) {
   if (inDesk() && node === form) return editor(title);
   [form, detail, office].forEach((n) => (n.hidden = node !== n));
+  $("#contribute").hidden = true;
   $("#heading").textContent = title;
   office.replaceChildren();
   openPanel();
@@ -135,6 +136,18 @@ function local(op, a) {
     if (intro && intro.photo === undefined && intro.rev === 1) intro.image = true;
     return { ...d, admin };
   }
+  if (op === "comments")
+    return d.items
+      .filter(
+        (x) =>
+          x.kind === "comment" &&
+          x.parent === a.id &&
+          x.state === "公开" &&
+          r?.state === "公开" &&
+          (!a.before || x.id < a.before),
+      )
+      .reverse()
+      .slice(0, 21);
   if (op === "image")
     return (
       r.photo ||
@@ -191,7 +204,9 @@ function local(op, a) {
     action =
       op === "edit"
         ? "修改"
-        : { quote: "新增语录", version: "新增版本", photo: "补充图片" }[a.kind];
+        : { quote: "新增语录", version: "新增版本", photo: "添加图片", comment: "发表评论" }[
+            a.kind
+          ];
   }
   if (action)
     d.events.unshift({
@@ -264,7 +279,7 @@ function applyList(d) {
   counts.clear();
   let totals = (metrics = new Map());
   for (let x of items) {
-    if (!visible(x)) continue;
+    if (x.kind === "comment" || !visible(x)) continue;
     let info = totals.get(x.num) || [0, 0, 0];
     info[2] = Math.max(info[2], Date.parse(x.updated) || 0);
     if (x.kind === "version") info[0]++;

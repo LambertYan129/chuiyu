@@ -21,7 +21,7 @@ async function displayPhoto(image, v, token) {
     if (!src) throw Error();
     image.src = src;
     image.hidden = false;
-    if (image.id === "pic") $("#caption").hidden = false;
+
     note.remove();
   } catch {
     if (token !== viewToken || !note.isConnected) return;
@@ -45,7 +45,8 @@ function imageButton(box, x) {
   return link;
 }
 function controls(box, x, refresh) {
-  if (admin || (x.mine && enabled)) btn(box, "编辑", () => write(x.kind, x.parent, x, refresh));
+  if (x.kind !== "comment" && (admin || (x.mine && enabled)))
+    btn(box, "编辑", () => write(x.kind, x.parent, x, refresh));
   if (!admin) return;
   for (let state of ["公开", "隐藏", "回收站"])
     if (state !== x.state)
@@ -80,9 +81,7 @@ async function show(v, expand = false) {
     ...items.filter((x) => x.kind === "version" && x.parent === root.id && visible(x)),
   ];
   if (versions.length > 1)
-    versions.forEach((x, i) =>
-      btn(tabs, i ? "版本 " + (i + 1) : "原收录", () => show(x), x === v ? "solid" : ""),
-    );
+    versions.forEach((x, i) => btn(tabs, "版本 " + (i + 1), () => show(x), x === v ? "solid" : ""));
   $("#quote").textContent = v.text;
   $("#source").hidden = !v.raw;
   $("#original").textContent = v.raw || "";
@@ -91,17 +90,14 @@ async function show(v, expand = false) {
     v.num <= 31 && v.kind === "quote" && !v.nickname
       ? "《吹语》原稿"
       : "投稿人 · " + (v.nickname || "匿名");
-  $("#edit").hidden = true;
-  $("#pic").hidden = $("#caption").hidden = true;
-  detail.querySelectorAll(".event,.actions,.photoStatus").forEach((n) => n.remove());
-  let menu = el(detail, "details", "", "actions");
+  const menu = $("#contribute"),
+    actions = menu.querySelector(".tools");
+  actions.replaceChildren();
   menu.open = expand;
   menu.hidden = !enabled && !admin;
-  el(menu, "summary", admin ? "补充这则语录" : v.mine ? "编辑或补充" : "补充这则语录");
-  let actions = el(menu, "div", "", "tools");
   if (enabled || admin) {
-    btn(actions, "＋ 补图", () => write("photo", v.id, null, () => show(v)), "solid");
-    btn(actions, "＋ 新版本", () => write("version", root.id, null, () => show(v)));
+    btn(actions, "添加图片", () => write("photo", v.id, null, () => show(v)), "solid");
+    btn(actions, "添加版本", () => write("version", root.id, null, () => show(v)));
   }
   if (!admin) controls(actions, v, () => show(v));
   if (root.num === 7) {
@@ -113,26 +109,33 @@ async function show(v, expand = false) {
       render();
     });
   }
-  const leadPhoto =
-    v.id === 7 && !v.image
-      ? items.find((x) => x.id === 37 && x.parent === 7 && x.kind === "photo" && visible(x))
-      : null;
-  for (let x of items.filter(
-    (x) => x !== leadPhoto && x.kind === "photo" && x.parent === v.id && visible(x),
-  )) {
-    let box = el(detail, "div", "", "event");
-    el(box, "small", "补图 · " + (x.nickname || "匿名"));
-    if (x.raw) el(box, "p", x.raw);
-    let im = el(box, "img");
+  const gallery = $("#gallery");
+  gallery.replaceChildren();
+  const pictures = items.filter((x) => x.kind === "photo" && x.parent === v.id && visible(x));
+  if (v.image) pictures.unshift(v);
+  for (const [i, x] of pictures.entries()) {
+    const box = el(gallery, "div", "", "picture");
+    if (x !== v && x.raw) el(box, "p", x.raw);
+    const im = el(box, "img");
     im.hidden = true;
-    im.alt = "补充截图";
+    im.tabIndex = 0;
+    im.role = "button";
+    im.decoding = "async";
+    im.alt = "图片 " + (i + 1) + "，点击放大";
     im.onclick = () => zoomIn(im.src);
+    im.onkeydown = (e) => {
+      if (["Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        im.click();
+      }
+    };
     displayPhoto(im, x, token);
-    if (!admin && x.mine) {
-      let options = el(box, "details");
-      el(options, "summary", "管理图片");
-      controls(options, x, () => show(v));
-    }
+    if (x !== v && x.nickname) el(box, "small", "投稿人 · " + x.nickname);
+    if (x !== v && !admin && x.mine && enabled)
+      btn(actions, "编辑图片 " + (i + 1), () => write("photo", v.id, x, () => show(v)));
   }
-  if (v.image || leadPhoto) displayPhoto($("#pic"), leadPhoto || v, token);
+  renderComments(root);
 }
+panel.addEventListener("click", (e) => {
+  if (e.target.isConnected && !e.target.closest("#contribute")) $("#contribute").open = false;
+});

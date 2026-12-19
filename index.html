@@ -4,9 +4,9 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>吹语</title>
-  <link rel="stylesheet" href="fonts.css?v=b2f8f4a1e1f4">
-<link rel="stylesheet" href="reader.css?v=b2f8f4a1e1f4">
-<link rel="stylesheet" href="glass.css?v=b2f8f4a1e1f4">
+  <link rel="stylesheet" href="fonts.css?v=a0b7df64b5f2">
+<link rel="stylesheet" href="reader.css?v=a0b7df64b5f2">
+<link rel="stylesheet" href="glass.css?v=a0b7df64b5f2">
   <body>
     <div id="art" aria-hidden="true"></div>
     <main>
@@ -47,6 +47,10 @@
     <dialog id="panel" aria-labelledby="heading">
       <div>
         <button id="close" aria-label="关闭"></button>
+        <details id="contribute" hidden>
+          <summary>＋ 补充</summary>
+          <div class="tools"></div>
+        </details>
         <h2 id="heading"></h2>
         <div id="office" hidden></div>
         <div id="detail">
@@ -56,11 +60,9 @@
             <small>原话</small>
             <p id="original"></p>
           </div>
-          <div id="caption">原始截图<span>点击放大</span></div>
-          <img tabindex="0" role="button" decoding="async" id="pic" alt="原始截图" /><small
-            id="by"
-          ></small
-          ><button class="solid" id="edit">编辑语录</button>
+          <small id="by"></small>
+          <div id="gallery"></div>
+          <div id="comments"></div>
         </div>
         <form hidden>
           <label for="nickname">投稿人署名（选填）</label>
@@ -76,7 +78,7 @@
           <label>文言语录<textarea id="words" rows="4" required maxlength="5000"></textarea></label
           ><label>原话（选填）<textarea id="raw" rows="3" maxlength="5000"></textarea></label
           ><label
-            >原始截图（可直接粘贴）<input
+            >图片（可直接粘贴）<input
               type="file"
               accept="image/png,image/jpeg,image/webp"
               id="file" /></label
@@ -89,14 +91,15 @@
         </form>
       </div>
     </dialog>
-    <dialog id="zoom"><img alt="原图" /></dialog>
-    <script defer src="config.js?v=b2f8f4a1e1f4"></script>
-<script defer src="supabase.js?v=b2f8f4a1e1f4"></script>
-<script defer src="reader.js?v=b2f8f4a1e1f4"></script>
-<script defer src="data.js?v=b2f8f4a1e1f4"></script>
-<script defer src="details.js?v=b2f8f4a1e1f4"></script>
-<script defer src="submission.js?v=b2f8f4a1e1f4"></script>
-<script defer src="dashboard.js?v=b2f8f4a1e1f4"></script>
-<script defer src="boot.js?v=b2f8f4a1e1f4"></script>
+    <dialog id="zoom"><img alt="放大查看图片" /></dialog>
+    <script defer src="config.js?v=a0b7df64b5f2"></script>
+<script defer src="supabase.js?v=a0b7df64b5f2"></script>
+<script defer src="reader.js?v=a0b7df64b5f2"></script>
+<script defer src="data.js?v=a0b7df64b5f2"></script>
+<script defer src="details.js?v=a0b7df64b5f2"></script>
+<script defer src="comments.js?v=a0b7df64b5f2"></script>
+<script defer src="submission.js?v=a0b7df64b5f2"></script>
+<script defer src="dashboard.js?v=a0b7df64b5f2"></script>
+<script defer src="boot.js?v=a0b7df64b5f2"></script>
   </body>
 </html>

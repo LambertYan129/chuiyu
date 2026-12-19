@@ -1,14 +1,4 @@
-$("#pic").onkeydown = (e) => {
-  if (["Enter", " "].includes(e.key)) {
-    e.preventDefault();
-    $("#pic").click();
-  }
-};
-for (let el of [$("#preview"), $("#pic")])
-  el.onclick = () => {
-    zoom.querySelector("img").src = el.src;
-    zoom.showModal();
-  };
+$("#preview").onclick = () => zoomIn($("#preview").src);
 zoom.onclick = () => zoom.close();
 function preview(src) {
   photo = src;
@@ -86,7 +76,7 @@ async function write(k, id, v, goBack) {
   mode(
     form,
     (v ? "编辑" : "添加") +
-      { quote: "语录", version: "版本", photo: "截图" }[k] +
+      { quote: "语录", version: "版本", photo: "图片" }[k] +
       (id ? " · " + number(find(id).num) : ""),
   );
   if (k === "photo") nickname.focus();

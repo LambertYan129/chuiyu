@@ -138,6 +138,7 @@ async function dashboard(hasList = false) {
       api("feed", { oldest, before: historyPages.at(-1), unread: tab === "未读动态" }),
       hasList ? null : load(),
     ]);
+    if (stamp === ticket && d.events.some((e) => !find(e.item))) await load();
   } finally {
     if (stamp === ticket) desk.removeAttribute("aria-busy");
   }
@@ -158,6 +159,7 @@ async function dashboard(hasList = false) {
     "语录管理",
     "版本管理",
     "图片管理",
+    "评论管理",
     "已隐藏",
     "回收站",
   ]) {
@@ -268,7 +270,7 @@ async function dashboard(hasList = false) {
   function draw() {
     content.replaceChildren();
     let rows = activity
-      ? d.events.map((e) => ({ x: find(e.item), e }))
+      ? d.events.filter((e) => find(e.item)).map((e) => ({ x: find(e.item), e }))
       : items
           .filter((x) => {
             if (overview) return x.kind === "quote" && x.num !== 7 && visible(x);
@@ -279,7 +281,9 @@ async function dashboard(hasList = false) {
                 ? x.kind === "quote"
                 : tab === "版本管理"
                   ? x.kind === "version"
-                  : x.image) &&
+                  : tab === "评论管理"
+                    ? x.kind === "comment"
+                    : x.image) &&
               (filter === "全部" || (filter === "公开" ? visible(x) : x.state === filter))
             );
           })
@@ -306,10 +310,23 @@ async function dashboard(hasList = false) {
       let line = el(content, "div", "", "gridrow");
       el(line, "div", number(x.num), "num");
       let body = el(line, "div", "", "snippet"),
-        name = x.kind === "quote" ? "语录" : x.kind === "version" ? "版本" : "补图";
-      if (e || !overview) el(body, "b", (e && !e.seen ? "● " : "") + (e?.action || name));
+        name =
+          x.kind === "quote"
+            ? "语录"
+            : x.kind === "version"
+              ? "版本"
+              : x.kind === "comment"
+                ? "评论"
+                : "图片";
+      if (e || !overview)
+        el(
+          body,
+          "b",
+          (e && !e.seen ? "● " : "") + (e?.action === "补充图片" ? "添加图片" : e?.action || name),
+        );
       let title = el(body, "div", x.text || find(x.parent)?.text || "图片");
       title.title = title.textContent;
+      if (x.kind === "comment") el(body, "small", find(x.parent)?.text);
       if (x.raw) el(body, "small", x.raw);
       if (x.image) imageButton(body, x);
       el(line, "div", x.nickname || (x.kind === "quote" && x.num <= 31 ? "原稿" : "匿名"));
@@ -339,8 +356,7 @@ async function dashboard(hasList = false) {
           await dashboard();
         });
       if (tab === "图片管理" && x.kind !== "photo") {
-        btn(actions, "编辑附图", () => write(x.kind, x.parent, x));
-        el(actions, "small", "随" + name + "发布");
+        btn(actions, "编辑", () => write(x.kind, x.parent, x));
       } else controls(actions, x, () => dashboard());
     }
     if (!rows.length) el(content, "p", activity ? "没有更多动态" : "暂无匹配内容", "empty");

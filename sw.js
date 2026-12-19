@@ -1,9 +1,9 @@
 // Cache a complete public shell. Never intercept Supabase or store user pictures.
 const base = self.registration.scope,
-  version = "b2f8f4a1e1f4",
+  version = "a0b7df64b5f2",
   prefix = "chuiyu:" + base + ":",
   cacheName = prefix + version;
-const files = ["config.js","supabase.js","591.supabase.js","fonts.css","reader.css","glass.css","reader.js","data.js","details.js","submission.js","dashboard.js","boot.js","wide.webp","tall.webp"].map(
+const files = ["config.js","supabase.js","591.supabase.js","fonts.css","reader.css","glass.css","reader.js","data.js","details.js","comments.js","submission.js","dashboard.js","boot.js","wide.webp","tall.webp"].map(
   (f) =>
     new URL(f + (f.endsWith(".webp") || f.startsWith("591.") ? "" : "?v=" + version), base).href,
 );

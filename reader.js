@@ -35,8 +35,8 @@ function render() {
       b = a.querySelector("button");
     p.textContent = v.text;
     let info = counts.get(v.num);
-    if (!readingCopy && (info || v.raw || v.mine || v.num > 31)) {
-      p.dataset.sub = info || "详情";
+    if (!readingCopy) {
+      if (info) p.dataset.sub = info;
       a.dataset.open = v.num;
       p.tabIndex = 0;
       p.role = "button";

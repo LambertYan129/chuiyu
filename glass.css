@@ -111,9 +111,7 @@ article[data-open] p:focus:not(:focus-visible) {
   background: #fff9;
   backdrop-filter: none;
 }
-#pic {
-  margin-top: 6px;
-}
+
 .photoStatus {
   padding: 14px;
   text-align: center;
@@ -229,5 +227,170 @@ article[data-open] p:focus:not(:focus-visible) {
     background: #eef7f5;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+}
+
+/* Detail header, gallery and discussion */
+article[data-open] p:not([data-sub])::after {
+  content: none;
+}
+#contribute {
+  float: right;
+  position: relative;
+  z-index: 2;
+  margin-right: 8px;
+}
+#contribute summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 13px;
+  border-radius: 22px;
+  background: #ffffffa8;
+  border: 1px solid #fff;
+  line-height: 19px;
+  font-size: 14px;
+}
+#contribute summary::-webkit-details-marker {
+  display: none;
+}
+#contribute[open] summary {
+  background: var(--ink);
+  color: white;
+}
+#contribute .tools {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #f6fcfbfa;
+  border-radius: 18px;
+  box-shadow: var(--rim);
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  min-width: 135px;
+  max-height: 48dvh;
+  overflow: auto;
+}
+#contribute .tools button {
+  border-radius: 13px;
+  font-size: 14px;
+  min-height: 40px;
+}
+#contribute .tools button:hover {
+  background: #dbecea;
+}
+#contribute .tools .solid:hover {
+  background: #326465;
+}
+#heading {
+  min-height: 39px;
+  line-height: 1.32;
+}
+#detail {
+  clear: both;
+}
+#by {
+  margin: 10px 0 16px;
+  font-size: 13px;
+}
+.picture {
+  margin: 12px 0;
+}
+.picture img {
+  display: block;
+  width: 100%;
+  border: 1px solid #345e6120;
+}
+.picture p,
+.commentRow p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin: 6px 0;
+}
+.picture small {
+  margin: 6px 0;
+}
+#comments {
+  margin-top: 22px;
+  border-top: 1px solid #29555529;
+  padding: 14px 0;
+}
+.discussionHead,
+.composerBar,
+.commentMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.discussionHead h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+.discussionHead button {
+  font-size: 13px;
+  color: #356260;
+  padding: 8px;
+}
+.composer {
+  background: #ffffff8f;
+  border-radius: 16px;
+  border: 1px solid white;
+  box-shadow: 0 4px 13px #16313408;
+  padding: 10px;
+  margin: 10px 0;
+}
+.composer textarea,
+.composer input {
+  background: none;
+  border: none;
+  font-size: 16px;
+  margin: 0;
+  padding: 7px;
+  min-width: 0;
+}
+.composer input {
+  font-size: 14px;
+}
+.composerBar {
+  border-top: 1px solid #3e63631f;
+  padding-top: 8px;
+}
+.composerBar button {
+  font-size: 14px;
+}
+.composer button:disabled {
+  cursor: default;
+}
+#comments small {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+#comments small:empty {
+  display: none;
+}
+.commentRow {
+  padding: 15px 2px;
+  border-bottom: 1px solid #29555520;
+}
+.commentMeta {
+  color: #355d60;
+  font-size: 13px;
+}
+.commentMeta strong {
+  overflow-wrap: anywhere;
+}
+.commentMeta time {
+  white-space: nowrap;
+  font-size: 12px;
+}
+@media (max-width: 370px) {
+  #contribute summary {
+    padding: 7px 9px;
+  }
+  #panel #heading {
+    font-size: 21px;
   }
 }
